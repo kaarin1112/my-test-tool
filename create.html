@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>給与明細作成ツール</title>
+  <!-- 見た目の設定は外部CSSファイルで行う -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ヘッダー：見出し（トップ画面で新規作成・選択した社員名を create.js が表示する） -->
+  <header>
+    <h1 id="employeeName">社員名</h1>
+  </header>
+
+  <main>
+    <!-- 戻るボタン：フォーム送信でトップ画面へ遷移（未保存の変更があれば create.js が確認する） -->
+    <form id="backForm" action="index.html" method="get">
+      <button type="submit" id="backButton">戻る</button>
+    </form>
+
+    <!-- 保存ボタン（戻るボタンの下）と給料明細作成ボタン（保存ボタンの右）を横並びに配置 -->
+    <div id="saveArea">
+      <button type="button" id="saveButton">保存</button>
+      <button type="button" id="payslipButton">給料明細作成</button>
+    </div>
+
+    <!-- 勤務時間の入力欄 -->
+    <section id="workTimeInput">
+      <!-- 行追加ボタン（項目タイトルのすぐ上） -->
+      <button type="button" id="addRowButton">行追加</button>
+
+      <!-- 狭い画面で横スクロールさせるための枠 -->
+      <div class="tableWrapper">
+      <table>
+        <thead>
+          <!-- 項目タイトル（横並び） -->
+          <tr>
+            <th>年月</th>
+            <th>合計勤務時間</th>
+            <th>残業時間</th>
+            <th>深夜勤務時間</th>
+            <th>休日勤務時間</th>
+            <!-- 行削除ボタンの列 -->
+            <th><span class="visuallyHidden">行の削除</span></th>
+          </tr>
+        </thead>
+        <!-- 行は create.js が保存データから作る -->
+        <tbody id="workTimeTableBody"></tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 入力行のひな形（行追加のたびにこれを複製する） -->
+  <template id="workTimeRowTemplate">
+    <tr>
+      <!-- 年月：自動入力・クリックでカレンダー表示・空欄禁止 -->
+      <td><input type="month" name="yearMonth" required aria-label="年月"></td>
+      <!-- 時間：クリックで0.25刻みの一覧を表示・手入力も可 -->
+      <td><input type="text" name="totalWorkHours" class="hoursInput" inputmode="decimal" autocomplete="off" placeholder="時間" aria-label="合計勤務時間"></td>
+      <td><input type="text" name="overtimeHours" class="hoursInput" inputmode="decimal" autocomplete="off" placeholder="時間" aria-label="残業時間"></td>
+      <td><input type="text" name="lateNightHours" class="hoursInput" inputmode="decimal" autocomplete="off" placeholder="時間" aria-label="深夜勤務時間"></td>
+      <td><input type="text" name="holidayWorkHours" class="hoursInput" inputmode="decimal" autocomplete="off" placeholder="時間" aria-label="休日勤務時間"></td>
+      <!-- その行を削除するゴミ箱ボタン -->
+      <td><button type="button" class="deleteRowButton" aria-label="この行を削除" title="この行を削除">🗑</button></td>
+    </tr>
+  </template>
+
+  <!-- 時間の選択一覧（入力欄をクリックしたときに表示する） -->
+  <ul id="hoursDropdown" class="hoursDropdown" role="listbox" aria-label="時間の選択" hidden></ul>
+
+  <!-- PDF作成ライブラリ → 設定ファイル → 共通処理 → この画面の処理 の順に読み込む -->
+  <script src="lib/html2pdf.bundle.min.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="create.js"></script>
+</body>
+</html>

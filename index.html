@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>給与明細作成ツール</title>
+  <!-- 見た目の設定は外部CSSファイルで行う -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ヘッダー：見出し -->
+  <header>
+    <h1>給与明細作成ツール</h1>
+  </header>
+
+  <main>
+    <!-- 新規作成：社員名を入力して一覧の一番上に追加する -->
+    <section id="createEmployee">
+      <form id="createEmployeeForm" action="create.html" method="get">
+        <label for="newEmployeeName">社員名</label>
+        <input type="text" id="newEmployeeName" name="employeeName" required>
+        <button type="submit" id="createButton">新規作成</button>
+      </form>
+    </section>
+
+    <!-- 操作ボタン群 -->
+    <section id="actionButtons">
+      <button type="button" id="deleteButton">削除</button>
+      <!-- 給料明細作成ボタンと歯車（設定）ボタンを隣り合わせにまとめる -->
+      <div class="buttonGroup">
+        <button type="button" id="payslipButton">給料明細作成</button>
+        <button type="button" id="settingsButton" aria-label="設定" title="設定">⚙</button>
+      </div>
+    </section>
+
+    <!-- 作成済みの社員賃金の一覧 -->
+    <section id="employeeWageList">
+      <h2>作成済みの社員賃金一覧</h2>
+      <!-- 狭い画面で横スクロールさせるための枠 -->
+      <div class="tableWrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>選択</th>
+            <th>社員名</th>
+            <th>最新年月</th>
+            <th>最終更新日</th>
+          </tr>
+        </thead>
+        <!-- 社員名：新規作成時に入力した名前 / 最新年月：入力画面で入力済みの最新の年月 -->
+        <!-- 行は script.js が保存データから作る -->
+        <tbody id="employeeWageTableBody"></tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- サブウィンドウ：削除の確認 -->
+  <dialog id="deleteConfirmDialog" aria-labelledby="deleteConfirmTitle">
+    <h2 id="deleteConfirmTitle">削除の確認</h2>
+    <p>次の社員の賃金データを削除します。本当に削除してよいですか？</p>
+    <ul id="deleteTargetList" class="deleteTargetList"></ul>
+    <div class="dialogButtons">
+      <button type="button" id="deleteNoButton" class="secondaryButton">いいえ</button>
+      <button type="button" id="deleteYesButton" class="dangerButton">はい</button>
+    </div>
+  </dialog>
+
+  <!-- サブウィンドウ：PDF保存先の設定（歯車ボタンで開く） -->
+  <dialog id="settingsDialog" aria-labelledby="settingsDialogTitle">
+    <h2 id="settingsDialogTitle">給料明細（PDF）の保存先</h2>
+    <p>現在の保存先：<strong id="pdfFolderName">未設定</strong></p>
+    <p id="pdfFolderNote" class="dialogNote"></p>
+    <div class="dialogButtons">
+      <button type="button" id="clearFolderButton" class="secondaryButton">設定を解除</button>
+      <button type="button" id="chooseFolderButton" class="primaryButton">フォルダを選択</button>
+      <button type="button" id="closeSettingsButton" class="secondaryButton">閉じる</button>
+    </div>
+  </dialog>
+
+  <!-- PDF作成ライブラリ → 設定ファイル → 共通処理 → この画面の処理 の順に読み込む -->
+  <script src="lib/html2pdf.bundle.min.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
